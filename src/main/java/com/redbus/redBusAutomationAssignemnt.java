@@ -1,6 +1,5 @@
 package com.redbus;
 
-import java.util.HashSet;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -23,7 +22,7 @@ public class redBusAutomationAssignemnt extends baseClass {
 		// utilityRedBus.clickButton(driver, proceedButton);
 		utilityRedBus.selectFilters(driver, FILTERBYPRIMOBUS);
 		utilityRedBus.selectFilters(driver, ACFILTER);
-		//utilityRedBus.selectFilters(driver, NONACFILTER);
+		// utilityRedBus.selectFilters(driver, NONACFILTER);
 
 		Thread.sleep(3000);
 		String busCountWithString = null;
@@ -38,7 +37,6 @@ public class redBusAutomationAssignemnt extends baseClass {
 
 		By BusesListLocator = By.xpath("//div[contains(@class,'travelsName')]");
 		List<WebElement> busesList = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(BusesListLocator));
-		HashSet<String> busSet = new HashSet<String>();
 
 		while (true) {
 
@@ -51,11 +49,11 @@ public class redBusAutomationAssignemnt extends baseClass {
 			if (!endOfList.isEmpty()) {
 				break;
 			}
-					}
+		}
 		busesList = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(BusesListLocator));
-		for(WebElement buses: busesList) {
+		for (WebElement buses : busesList) {
 			System.out.println(buses.getText());
 		}
-		}
+	}
 
 }
